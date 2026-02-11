@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promise Day Surprise 💌</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Dancing Script', cursive;
+    background: #f5e6cc;
+    background-image: url("https://www.transparenttextures.com/patterns/aged-paper.png");
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    color: #e91e63;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-800px); opacity: 0; }
+}
+
+/* Entry Section */
+#entrySection {
+    padding: 100px 20px;
+    animation: fadeIn 2s ease-in;
+}
+
+input {
+    padding: 12px;
+    margin: 10px;
+    border-radius: 8px;
+    border: none;
+    width: 230px;
+    font-size: 16px;
+}
+
+button {
+    padding: 10px 25px;
+    border-radius: 20px;
+    border: none;
+    background: #d81b60;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ad1457;
+}
+
+/* Popup */
+#popup {
+    display: none;
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    padding: 20px 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    font-size: 22px;
+    color: #d81b60;
+}
+
+/* Letter Section */
+#letterSection {
+    display: none;
+    margin-top: 60px;
+}
+
+.letter-container {
+    perspective: 1000px;
+}
+
+.letter {
+    width: 85%;
+    max-width: 650px;
+    margin: auto;
+    padding: 40px;
+    background: rgba(255, 248, 220, 0.95);
+    border: 2px solid #d7ccc8;
+    box-shadow: 0px 15px 30px rgba(0,0,0,0.3);
+    transform: rotateX(90deg);
+    transition: 1s;
+    border-radius: 10px;
+    text-align: left;
+    line-height: 1.8;
+    font-size: 22px;
+}
+
+.letter.open {
+    transform: rotateX(0deg);
+}
+
+h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+    text-align: center;
+}
+
+/* Video */
+#videoSection {
+    margin-top: 80px;
+    display: none;
+    animation: fadeIn 2s ease-in;
+}
+
+video {
+    width: 90%;
+    max-width: 700px;
+    border-radius: 15px;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Final Wish */
+#finalWish {
+    margin: 80px 0;
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    color: #c2185b;
+    display: none;
+    animation: fadeIn 3s forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" autoplay loop>
+    <source src="romantic-music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="entrySection">
+    <h1 style="font-family:'Great Vibes'; font-size:50px;">Promise Day Special 💍</h1>
+    <p>Enter your Valentine’s name & her date of birth</p>
+    <input type="text" id="nameInput" placeholder="Enter Name">
+    <br>
+    <input type="text" id="dobInput" placeholder="DD-MM-YYYY">
+    <br>
+    <button onclick="checkDetails()">Unlock My Heart 💖</button>
+</div>
+
+<div id="popup"></div>
+
+<div id="letterSection">
+    <div class="letter-container">
+        <button onclick="openLetter()">Open Letter 💌</button>
+        <button onclick="closeLetter()">Close Letter ✉</button>
+        <div class="letter" id="letterBox">
+            <h2>My Forever 💕</h2>
+            <p>
+                <!-- PASTE YOUR LETTER TEXT HERE -->
+                My love,  
+                On this Promise Day, I promise to hold your hand through every storm,  
+                to love you endlessly, and to stay by your side no matter what.  
+                You are my safest place and my biggest blessing.  
+                I choose you — today, tomorrow, and forever. 💖
+            </p>
+        </div>
+    </div>
+</div>
+
+<div id="videoSection">
+    <h2>Just For You ❤️</h2>
+    <video id="promiseVideo" controls>
+        <source src="yourvideo.mp4" type="video/mp4">
+    </video>
+</div>
+
+<div id="finalWish">
+    Happy Promise Day Baby 💍💖
+</div>
+
+<script>
+function checkDetails() {
+    let name = document.getElementById("nameInput").value.trim();
+    let dob = document.getElementById("dobInput").value.trim();
+
+    if (name === "Haritha" && dob === "21-09-2003") {
+        document.getElementById("entrySection").style.display = "none";
+        document.getElementById("letterSection").style.display = "block";
+        createHearts();
+    } else {
+        let popup = document.getElementById("popup");
+        popup.innerText = "Rascal 😒 You don't remember my name!!!";
+        popup.style.display = "block";
+        setTimeout(() => {
+            popup.style.display = "none";
+        }, 3000);
+    }
+}
+
+function openLetter() {
+    document.getElementById("letterBox").classList.add("open");
+    document.getElementById("videoSection").style.display = "block";
+
+    setTimeout(() => {
+        document.getElementById("promiseVideo").play();
+    }, 1000);
+
+    setTimeout(() => {
+        document.getElementById("finalWish").style.display = "block";
+    }, 4000);
+}
+
+function closeLetter() {
+    document.getElementById("letterBox").classList.remove("open");
+}
+
+/* Floating Hearts Generator */
+function createHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.innerHTML = "❤";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }, 500);
+}
+</script>
+
+</body>
+</html>
